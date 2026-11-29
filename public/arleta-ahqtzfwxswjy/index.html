@@ -105,6 +105,14 @@
   .log b { display: block; color: var(--oxblood); font-weight: 700; }
   .verdict { margin-top: 2.75rem; border: 2px solid var(--ink); padding: 1.25rem 1.25rem 0.4rem; }
   .verdict h2 { margin-top: 0; }
+  .pipeline { margin-top: 2rem; }
+  .sources { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; }
+  .node { border: 1px solid var(--line); background: var(--tag); padding: 0.6rem 0.7rem; font-size: 0.85rem; line-height: 1.35; }
+  .node b { display: block; color: var(--oxblood); font-size: 0.9rem; margin-bottom: 0.2rem; }
+  .node.core { border: 2px solid var(--rope); background: var(--sheet); text-align: center; }
+  .node.out { border: 2px solid var(--oxblood); background: var(--sheet); text-align: center; }
+  .flow { text-align: center; color: var(--rope); font-size: 1.4rem; line-height: 1; margin: 0.5rem 0; }
+  @media (max-width: 560px) { .sources { grid-template-columns: 1fr 1fr; } }
   .end { margin-top: 2rem; color: var(--muted); font-size: 0.9rem; }
   @media (max-width: 560px) {
     .stamp { position: static; display: inline-block; margin-bottom: 1rem; }
@@ -123,6 +131,20 @@
     <h1>Arleta: deep dive</h1>
     <p class="sub">Tenhle spis vyrobila armáda agentů Beasta. Nonstop sleduje společnou interakci Beasta a subjektu; každou zprávu, každý smajlík, každý „megiis“ i každé „dobré ráno“. Z toho všeho, plus z toho, co je o ní public, průběžně skládá tenhle deep dive; spis žije a roste s každou další zprávou. Pracovala v noci, bez spánku a bez přestávky. Přesně jako ti dva.</p>
   </header>
+
+  <section class="pipeline" aria-label="Jak vzniká spis">
+    <h2>Jak vzniká spis</h2>
+    <div class="sources">
+      <div class="node"><b>Instagram DM</b>každá zpráva, smajlík a „megiis“</div>
+      <div class="node"><b>Interakce na IG</b>story, lajky, reakce, reposty</div>
+      <div class="node"><b>Poznámky Beasta</b>osobní zápisky a pocity</div>
+      <div class="node"><b>Public internet</b>rozhovory, podcasty, Vogue</div>
+    </div>
+    <div class="flow" aria-hidden="true">↓</div>
+    <div class="node core"><b>Hlavní analytik</b>třídí, porovnává a čte Beastovi myšlenky</div>
+    <div class="flow" aria-hidden="true">↓</div>
+    <div class="node out"><b>Arleta: deep dive</b>živý spis, roste s každou další zprávou</div>
+  </section>
 
   <h2>Core paradox</h2>
   <p>Na první pohled badgal v černém. Drzá, explicitní, tmavá estetika, texty, které by spoustě kluků z rapu shodily ego o dvě patra níž. A pak zjistíš, že jako malá holka psala blog o koních, zatímco ostatní řešily první make-up a kluky.</p>
