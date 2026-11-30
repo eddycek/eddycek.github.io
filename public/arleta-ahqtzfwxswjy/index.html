@@ -280,7 +280,7 @@
       var u=new SpeechSynthesisUtterance(queue[idx].text);
       u.lang='cs-CZ'; if(voice) u.voice=voice; u.rate=parseFloat(rate.value);
       u.onend=function(){ if(playing){ idx++; speak(); } };
-      u.onerror=function(e){ if(playing && e.error!=='interrupted' && e.error!=='canceled'){ idx++; speak(); } };
+      u.onerror=function(e){ if(!playing || e.error==='interrupted' || e.error==='canceled') return; if(e.error==='not-allowed'){ playing=false; play.textContent='▶ Přehrát audioverzi'; status.textContent='Prohlížeč zablokoval zvuk; klepni na Přehrát znovu.'; return; } idx++; speak(); };
       mark(idx); status.textContent=(idx+1)+' / '+queue.length;
       synth.speak(u);
     }
